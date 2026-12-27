@@ -37,6 +37,8 @@ class Command(BaseCommand):
             return
 
         call_command("loaddata", "demo")
+        # Записать в историю начальное состояние предметов.
+        call_command("populate_history", "--auto")
         for username, first_name, last_name in USERS:
             user_model.objects.create_user(
                 username=username,

@@ -2,6 +2,7 @@
 
 from django.conf import settings
 from django.db import models
+from simple_history.models import HistoricalRecords
 
 
 class Era(models.Model):
@@ -33,6 +34,8 @@ class Item(models.Model):
     certified = models.BooleanField("есть сертификат", default=False)
     year = models.PositiveSmallIntegerField("год создания")
     sold = models.BooleanField("продан", default=False)
+
+    history = HistoricalRecords(verbose_name="история предмета")
 
     class Meta:
         verbose_name = "предмет"
