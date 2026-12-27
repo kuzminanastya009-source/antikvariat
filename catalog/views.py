@@ -2,6 +2,7 @@
 
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import mixins, viewsets
+from rest_framework.filters import SearchFilter
 from rest_framework.permissions import IsAuthenticated
 
 from .filters import ItemFilter
@@ -14,8 +15,9 @@ class ItemViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = Item.objects.select_related("era")
     serializer_class = ItemSerializer
-    filter_backends = [DjangoFilterBackend]
+    filter_backends = [DjangoFilterBackend, SearchFilter]
     filterset_class = ItemFilter
+    search_fields = ["title"]
 
 
 class OfferViewSet(
