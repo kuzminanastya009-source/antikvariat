@@ -3,6 +3,7 @@
 from decimal import Decimal
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Permission
 from rest_framework.test import APITestCase
 
 from .models import Era, Item, Offer
@@ -70,3 +71,19 @@ class OfferTests(APITestCase):
         self.assertEqual(response.status_code, 400)
         self.assertIn("item", response.data)
         self.assertEqual(Offer.objects.count(), 0)
+
+    def test_min_offer_is_positive(self):
+        """Менеджер не может добавить предмет с нулевой ценой."""
+        manager = get_user_model().objects.create_user(username="manager")
+        manager.user_permissions.add(Permission.objects.get(codename="add_item"))
+        self.client.force_authenticate(user=manager)
+        payload = {
+            "title": "Монета", "era": self.era.pk, "min_offer": "0.00", "year": 1750,
+        }
+        bad = self.client.post("/api/items/", payload)
+        self.assertEqual(bad.status_code, 400)
+        self.assertIn("min_offer", bad.data)
+        self.assertEqual(Item.objects.count(), 1)
+
+        payload["min_offer"] = "0.01"
+        self.assertEqual(self.client.post("/api/items/", payload).status_code, 201)

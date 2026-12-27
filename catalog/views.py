@@ -4,18 +4,26 @@ from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import mixins, viewsets
 from rest_framework.decorators import action
 from rest_framework.filters import SearchFilter
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import (
+    DjangoModelPermissionsOrAnonReadOnly,
+    IsAuthenticated,
+)
 
 from .filters import ItemFilter
 from .models import Item, Offer
 from .serializers import ItemSerializer, OfferSerializer
 
 
-class ItemViewSet(viewsets.ReadOnlyModelViewSet):
-    """Каталог: список и карточка предмета, доступны без входа."""
+class ItemViewSet(
+    mixins.CreateModelMixin,
+    mixins.UpdateModelMixin,
+    viewsets.ReadOnlyModelViewSet,
+):
+    """Каталог: читают все, добавляет и меняет только сотрудник с правами."""
 
     queryset = Item.objects.select_related("era")
     serializer_class = ItemSerializer
+    permission_classes = [DjangoModelPermissionsOrAnonReadOnly]
     filter_backends = [DjangoFilterBackend, SearchFilter]
     filterset_class = ItemFilter
     search_fields = ["title"]

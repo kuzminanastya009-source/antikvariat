@@ -1,6 +1,9 @@
 """Модели: эпоха, предмет антиквариата и ценовое предложение."""
 
+from decimal import Decimal
+
 from django.conf import settings
+from django.core.validators import MinValueValidator
 from django.db import models
 from simple_history.models import HistoricalRecords
 
@@ -30,6 +33,7 @@ class Item(models.Model):
         "минимальная цена, ₽",
         max_digits=12,
         decimal_places=2,
+        validators=[MinValueValidator(Decimal("0.01"))],
     )
     certified = models.BooleanField("есть сертификат", default=False)
     year = models.PositiveSmallIntegerField("год создания")
@@ -43,6 +47,11 @@ class Item(models.Model):
         # id нужен, чтобы порядок не менялся у предметов с одинаковым названием.
         ordering = ["title", "id"]
         indexes = [models.Index(fields=["year"], name="item_year_idx")]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(min_offer__gt=0), name="min_offer_positive"
+            ),
+        ]
 
     def __str__(self):
         return f"{self.title} ({self.year})"

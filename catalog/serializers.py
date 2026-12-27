@@ -15,6 +15,13 @@ class ItemSerializer(serializers.ModelSerializer):
         fields = [
             "id", "title", "era", "era_name", "min_offer", "certified", "year", "sold",
         ]
+        extra_kwargs = {
+            "min_offer": {
+                "error_messages": {
+                    "min_value": "Минимальная цена должна быть больше нуля."
+                }
+            }
+        }
 
 
 class OfferSerializer(serializers.ModelSerializer):
