@@ -2,6 +2,7 @@
 
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import mixins, viewsets
+from rest_framework.decorators import action
 from rest_framework.filters import SearchFilter
 from rest_framework.permissions import IsAuthenticated
 
@@ -18,6 +19,14 @@ class ItemViewSet(viewsets.ReadOnlyModelViewSet):
     filter_backends = [DjangoFilterBackend, SearchFilter]
     filterset_class = ItemFilter
     search_fields = ["title"]
+
+    @action(methods=["GET"], detail=False)
+    def certified(self, request):
+        """Предметы с сертификатом."""
+        items = self.filter_queryset(self.get_queryset()).filter(certified=True)
+        page = self.paginate_queryset(items)
+        serializer = self.get_serializer(page, many=True)
+        return self.get_paginated_response(serializer.data)
 
 
 class OfferViewSet(
