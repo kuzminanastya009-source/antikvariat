@@ -7,7 +7,7 @@ from import_export.formats.base_formats import XLSX
 from simple_history.admin import SimpleHistoryAdmin
 
 from .models import Era, Item, Offer
-from .resources import ItemResource
+from .resources import ItemResource, OfferResource
 
 
 class ItemInline(admin.TabularInline):
@@ -61,13 +61,15 @@ class ItemAdmin(ExportMixin, SimpleHistoryAdmin):
 
 
 @admin.register(Offer)
-class OfferAdmin(admin.ModelAdmin):
+class OfferAdmin(ExportMixin, admin.ModelAdmin):
     """Предложения: менеджер их просматривает, но не меняет."""
 
     list_display = ["id", "item", "owner", "amount", "created_at"]
     search_fields = ["item__title", "owner__username", "owner__last_name"]
     list_filter = ["item__era", "created_at"]
     list_select_related = ["item", "owner"]
+    resource_classes = [OfferResource]
+    formats = [XLSX]
 
     def has_add_permission(self, request):
         """Предложения отправляют только коллекционеры через API."""
@@ -76,3 +78,8 @@ class OfferAdmin(admin.ModelAdmin):
     def has_change_permission(self, request, obj=None):
         """Принятую сумму менять нельзя."""
         return False
+
+    def get_export_queryset(self, request):
+        """Выгружать только предложения по непроданным предметам."""
+        queryset = super().get_export_queryset(request)
+        return queryset.filter(item__sold=False).select_related("item", "owner")
