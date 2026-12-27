@@ -28,8 +28,12 @@ class OfferSerializer(serializers.ModelSerializer):
         fields = ["id", "item", "item_title", "owner", "amount", "created_at"]
 
     def validate(self, attrs):
-        """Проверить, что сумма не ниже минимальной цены предмета."""
+        """Проверить, что предмет не продан и сумма не ниже минимальной."""
         item = attrs["item"]
+        if item.sold:
+            raise serializers.ValidationError(
+                {"item": "Предмет продан, предложения по нему закрыты."}
+            )
         if attrs["amount"] < item.min_offer:
             raise serializers.ValidationError(
                 {"amount": f"Предложение должно быть не ниже {item.min_offer} ₽."}

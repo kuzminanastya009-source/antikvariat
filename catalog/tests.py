@@ -59,3 +59,14 @@ class OfferTests(APITestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual([row["id"] for row in response.data["results"]], [own.pk])
         self.assertEqual(Offer.objects.count(), 2)
+
+    def test_sold_item(self):
+        """По проданному предмету предложение не принимается."""
+        self.item.sold = True
+        self.item.save()
+        self.client.force_authenticate(user=self.anna)
+        payload = {"item": self.item.pk, "amount": "20000.00"}
+        response = self.client.post("/api/offers/", payload)
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("item", response.data)
+        self.assertEqual(Offer.objects.count(), 0)
