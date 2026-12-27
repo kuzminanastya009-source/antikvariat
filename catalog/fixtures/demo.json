@@ -1,0 +1,234 @@
+[
+  {
+    "model": "catalog.era",
+    "pk": 1,
+    "fields": {
+      "name": "Барокко"
+    }
+  },
+  {
+    "model": "catalog.era",
+    "pk": 2,
+    "fields": {
+      "name": "Викторианская эпоха"
+    }
+  },
+  {
+    "model": "catalog.era",
+    "pk": 3,
+    "fields": {
+      "name": "Модерн"
+    }
+  },
+  {
+    "model": "catalog.era",
+    "pk": 4,
+    "fields": {
+      "name": "Ар-деко"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 1,
+    "fields": {
+      "title": "Ваза фарфоровая с росписью",
+      "era": 1,
+      "min_offer": "45000.00",
+      "certified": true,
+      "year": 1745,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 2,
+    "fields": {
+      "title": "Подсвечник бронзовый",
+      "era": 1,
+      "min_offer": "18000.00",
+      "certified": false,
+      "year": 1720,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 3,
+    "fields": {
+      "title": "Кресло резное",
+      "era": 1,
+      "min_offer": "120000.00",
+      "certified": true,
+      "year": 1735,
+      "sold": true
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 4,
+    "fields": {
+      "title": "Чайник серебряный",
+      "era": 2,
+      "min_offer": "32000.00",
+      "certified": true,
+      "year": 1865,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 5,
+    "fields": {
+      "title": "Серебряная ложка",
+      "era": 2,
+      "min_offer": "4500.00",
+      "certified": false,
+      "year": 1880,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 6,
+    "fields": {
+      "title": "Серебряная ложка",
+      "era": 2,
+      "min_offer": "5200.00",
+      "certified": true,
+      "year": 1891,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 7,
+    "fields": {
+      "title": "Карманные часы",
+      "era": 2,
+      "min_offer": "15000.00",
+      "certified": true,
+      "year": 1887,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 8,
+    "fields": {
+      "title": "Шкатулка для писем",
+      "era": 2,
+      "min_offer": "27000.00",
+      "certified": false,
+      "year": 1870,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 9,
+    "fields": {
+      "title": "Зеркало в раме",
+      "era": 2,
+      "min_offer": "16000.00",
+      "certified": true,
+      "year": 1858,
+      "sold": true
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 10,
+    "fields": {
+      "title": "Напольная ваза",
+      "era": 3,
+      "min_offer": "8500.00",
+      "certified": false,
+      "year": 1905,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 11,
+    "fields": {
+      "title": "Настольная лампа",
+      "era": 3,
+      "min_offer": "38000.00",
+      "certified": true,
+      "year": 1902,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 12,
+    "fields": {
+      "title": "Брошь с эмалью",
+      "era": 3,
+      "min_offer": "12500.00",
+      "certified": true,
+      "year": 1898,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 13,
+    "fields": {
+      "title": "Витражное панно",
+      "era": 3,
+      "min_offer": "64000.00",
+      "certified": false,
+      "year": 1908,
+      "sold": true
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 14,
+    "fields": {
+      "title": "Портсигар",
+      "era": 4,
+      "min_offer": "7000.00",
+      "certified": false,
+      "year": 1927,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 15,
+    "fields": {
+      "title": "Радиоприёмник",
+      "era": 4,
+      "min_offer": "19500.00",
+      "certified": true,
+      "year": 1934,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 16,
+    "fields": {
+      "title": "Туалетный столик",
+      "era": 4,
+      "min_offer": "52000.00",
+      "certified": true,
+      "year": 1929,
+      "sold": false
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 17,
+    "fields": {
+      "title": "Почтовые весы",
+      "era": 2,
+      "min_offer": "9800.00",
+      "certified": true,
+      "year": 1901,
+      "sold": false
+    }
+  }
+]
