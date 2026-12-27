@@ -2,7 +2,7 @@
 
 from rest_framework import serializers
 
-from .models import Item
+from .models import Item, Offer
 
 
 class ItemSerializer(serializers.ModelSerializer):
@@ -15,3 +15,14 @@ class ItemSerializer(serializers.ModelSerializer):
         fields = [
             "id", "title", "era", "era_name", "min_offer", "certified", "year", "sold",
         ]
+
+
+class OfferSerializer(serializers.ModelSerializer):
+    """Предложение: предмет передаётся в JSON."""
+
+    item_title = serializers.CharField(source="item.title", read_only=True)
+    owner = serializers.CharField(source="owner.username", read_only=True)
+
+    class Meta:
+        model = Offer
+        fields = ["id", "item", "item_title", "owner", "amount", "created_at"]

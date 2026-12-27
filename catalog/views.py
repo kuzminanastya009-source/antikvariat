@@ -1,9 +1,10 @@
 """Представления API."""
 
-from rest_framework import viewsets
+from rest_framework import mixins, viewsets
+from rest_framework.permissions import IsAuthenticated
 
-from .models import Item
-from .serializers import ItemSerializer
+from .models import Item, Offer
+from .serializers import ItemSerializer, OfferSerializer
 
 
 class ItemViewSet(viewsets.ReadOnlyModelViewSet):
@@ -11,3 +12,25 @@ class ItemViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = Item.objects.select_related("era")
     serializer_class = ItemSerializer
+
+
+class OfferViewSet(
+    mixins.ListModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.CreateModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet,
+):
+    """Личные предложения вошедшего пользователя."""
+
+    serializer_class = OfferSerializer
+    permission_classes = [IsAuthenticated]
+
+    def get_queryset(self):
+        """Вернуть только предложения вошедшего пользователя."""
+        offers = Offer.objects.filter(owner=self.request.user)
+        return offers.select_related("item", "owner")
+
+    def perform_create(self, serializer):
+        """Владельцем всегда становится вошедший пользователь."""
+        serializer.save(owner=self.request.user)
