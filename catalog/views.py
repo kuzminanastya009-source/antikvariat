@@ -1,8 +1,10 @@
 """Представления API."""
 
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import mixins, viewsets
 from rest_framework.permissions import IsAuthenticated
 
+from .filters import ItemFilter
 from .models import Item, Offer
 from .serializers import ItemSerializer, OfferSerializer
 
@@ -12,6 +14,8 @@ class ItemViewSet(viewsets.ReadOnlyModelViewSet):
 
     queryset = Item.objects.select_related("era")
     serializer_class = ItemSerializer
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = ItemFilter
 
 
 class OfferViewSet(
