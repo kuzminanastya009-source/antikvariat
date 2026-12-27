@@ -1,4 +1,4 @@
-"""Сериализаторы."""
+"""Сериализаторы и бизнес-правила."""
 
 from rest_framework import serializers
 
@@ -26,3 +26,12 @@ class OfferSerializer(serializers.ModelSerializer):
     class Meta:
         model = Offer
         fields = ["id", "item", "item_title", "owner", "amount", "created_at"]
+
+    def validate(self, attrs):
+        """Проверить, что сумма не ниже минимальной цены предмета."""
+        item = attrs["item"]
+        if attrs["amount"] < item.min_offer:
+            raise serializers.ValidationError(
+                {"amount": f"Предложение должно быть не ниже {item.min_offer} ₽."}
+            )
+        return attrs
