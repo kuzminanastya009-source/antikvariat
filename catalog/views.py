@@ -1,17 +1,19 @@
 """Представления API."""
 
+from django.shortcuts import get_object_or_404
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework import mixins, viewsets
+from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.filters import SearchFilter
 from rest_framework.permissions import (
     DjangoModelPermissionsOrAnonReadOnly,
     IsAuthenticated,
 )
+from rest_framework.response import Response
 
 from .filters import ItemFilter
 from .models import Item, Offer
-from .serializers import ItemSerializer, OfferSerializer
+from .serializers import ItemOfferSerializer, ItemSerializer, OfferSerializer
 
 
 class ItemViewSet(
@@ -35,6 +37,22 @@ class ItemViewSet(
         page = self.paginate_queryset(items)
         serializer = self.get_serializer(page, many=True)
         return self.get_paginated_response(serializer.data)
+
+    @action(
+        methods=["POST"],
+        detail=True,
+        url_path="create-offers",
+        permission_classes=[IsAuthenticated],
+        serializer_class=ItemOfferSerializer,
+    )
+    def create_offers(self, request, pk=None):
+        """Отправить ценовое предложение (item берётся из URL)."""
+        context = self.get_serializer_context()
+        context["item"] = get_object_or_404(Item, pk=pk)
+        serializer = self.get_serializer(data=request.data, context=context)
+        serializer.is_valid(raise_exception=True)
+        serializer.save(owner=request.user)
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
 class OfferViewSet(

@@ -87,3 +87,17 @@ class OfferTests(APITestCase):
 
         payload["min_offer"] = "0.01"
         self.assertEqual(self.client.post("/api/items/", payload).status_code, 201)
+
+    def test_create_offers_action(self):
+        """Предмет берётся из адреса, владелец — вошедший пользователь."""
+        url = f"/api/items/{self.item.pk}/create-offers/"
+        self.assertEqual(self.client.post(url, {"amount": "20000"}).status_code, 403)
+
+        self.client.force_authenticate(user=self.anna)
+        self.assertEqual(self.client.post(url, {"amount": "1.00"}).status_code, 400)
+        self.assertEqual(Offer.objects.count(), 0)
+
+        self.assertEqual(self.client.post(url, {"amount": "20000"}).status_code, 201)
+        offer = Offer.objects.get()
+        self.assertEqual(offer.item, self.item)
+        self.assertEqual(offer.owner, self.anna)

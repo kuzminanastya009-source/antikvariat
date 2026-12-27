@@ -46,3 +46,15 @@ class OfferSerializer(serializers.ModelSerializer):
                 {"amount": f"Предложение должно быть не ниже {item.min_offer} ₽."}
             )
         return attrs
+
+
+class ItemOfferSerializer(OfferSerializer):
+    """Предложение для create-offers: предмет берётся из адреса."""
+
+    class Meta(OfferSerializer.Meta):
+        read_only_fields = ["item"]
+
+    def validate(self, attrs):
+        """Добавить предмет из адреса и выполнить те же проверки."""
+        attrs["item"] = self.context["item"]
+        return super().validate(attrs)
